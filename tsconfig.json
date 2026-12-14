@@ -17,6 +17,9 @@
     "esModuleInterop": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
+    "paths": {
+      "@micropasts/linked-art-validator": ["./src/index.ts"]
+    },
     "rootDir": ".",
     "outDir": "dist"
   },
