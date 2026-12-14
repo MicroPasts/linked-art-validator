@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Documentation — @micropasts/linked-art-validator</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#docs-content">Skip to documentation</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand" style="text-decoration:none;color:inherit;">
+          <span class="brand-badge" aria-hidden="true">LA</span>
+          <div>
+            <h1>@micropasts/linked-art-validator</h1>
+            <p class="subtitle">Documentation &amp; Rule Reference</p>
+          </div>
+        </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./workbench.html" class="nav-link">Workbench</a>
+          <a href="./docs.html" class="nav-link active" aria-current="page">Docs</a>
+          <a href="https://github.com/MicroPasts/linked-art-validator" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+          <button id="theme-toggle" type="button" class="btn btn-ghost" aria-label="Toggle dark or light theme">
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="docs-content" class="container docs-layout">
+      <aside class="card docs-sidebar" aria-label="Documentation sections">
+        <nav id="docs-nav" class="docs-nav">
+          <button type="button" class="docs-nav-btn active" data-doc="getting-started">Getting Started</button>
+          <button type="button" class="docs-nav-btn" data-doc="api">Programmatic API</button>
+          <button type="button" class="docs-nav-btn" data-doc="cli">CLI &amp; CI / SARIF</button>
+          <button type="button" class="docs-nav-btn" data-doc="widget-readiness">Widget Readiness</button>
+          <button type="button" class="docs-nav-btn" data-doc="rules">Rule Reference</button>
+        </nav>
+      </aside>
+
+      <article id="docs-article" class="card docs-article" aria-live="polite"></article>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Built by <strong>MicroPasts</strong> &middot;
+        <a href="./index.html">Overview</a> &middot;
+        <a href="./workbench.html">Workbench</a>
+      </p>
+    </footer>
+
+    <script type="module" src="./src/docs.ts"></script>
+  </body>
+</html>

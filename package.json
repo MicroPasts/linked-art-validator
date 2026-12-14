@@ -1,0 +1,73 @@
+{
+  "name": "@micropasts/linked-art-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency Linked Art v1.0 / CIDOC-CRM JSON-LD linter, semantic validator, and @micropasts widget-readiness diagnostic tool.",
+  "license": "MIT",
+  "type": "module",
+  "author": "MicroPasts",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MicroPasts/linked-art-validator.git"
+  },
+  "homepage": "https://micropasts.github.io/linked-art-validator/",
+  "bugs": {
+    "url": "https://github.com/MicroPasts/linked-art-validator/issues"
+  },
+  "keywords": [
+    "linked-art",
+    "cidoc-crm",
+    "json-ld",
+    "validator",
+    "linter",
+    "cultural-heritage",
+    "museum",
+    "iiif",
+    "micropasts",
+    "sarif"
+  ],
+  "main": "./dist/linked-art-validator.umd.cjs",
+  "module": "./dist/linked-art-validator.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/linked-art-validator.js",
+      "require": "./dist/linked-art-validator.umd.cjs"
+    }
+  },
+  "bin": {
+    "linked-art-validator": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "RULES.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.demo.config.ts",
+    "build": "npm run build:lib && npm run build:cli && npm run build:types",
+    "build:lib": "vite build",
+    "build:cli": "vite build --config vite.cli.config.ts",
+    "build:types": "tsc --project tsconfig.build.json --emitDeclarationOnly",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "preview": "vite preview --config vite.demo.config.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "esbuild@0.21.5": true,
+    "fsevents@2.3.3": true
+  }
+}
