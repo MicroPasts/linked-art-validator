@@ -44,6 +44,9 @@
     "RULES.md",
     "LICENSE"
   ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "dev": "vite --config vite.demo.config.ts",
     "build": "npm run build:lib && npm run build:cli && npm run build:types",
