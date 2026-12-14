@@ -5,7 +5,7 @@ export default defineConfig({
   root: resolve(__dirname, 'demo'),
   base: './',
   build: {
-    outDir: resolve(__dirname, 'demo/dist'),
+    outDir: resolve(__dirname, 'docs'),
     emptyOutDir: true,
     sourcemap: true,
     rollupOptions: {

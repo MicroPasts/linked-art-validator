@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@micropasts/linked-art-validator — Linked Art Linter &amp; Widget-Readiness Diagnostic</title>
+    <script type="module" crossorigin src="./assets/main-QQIKPeFB.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/styles-wsFpdeSP.js">
+    <link rel="stylesheet" crossorigin href="./assets/styles-eBaHyFCU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand" style="text-decoration:none;color:inherit;">
+          <span class="brand-badge" aria-hidden="true">LA</span>
+          <div>
+            <h1>@micropasts/linked-art-validator</h1>
+            <p class="subtitle">Linked Art v1.0 / CIDOC-CRM Linter &amp; Widget-Readiness Diagnostic</p>
+          </div>
+        </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link active" aria-current="page">Overview</a>
+          <a href="./workbench.html" class="nav-link">Workbench</a>
+          <a href="./docs.html" class="nav-link">Docs</a>
+          <a href="https://github.com/MicroPasts/linked-art-validator" target="_blank" rel="noopener noreferrer" class="nav-link">GitHub</a>
+          <button id="theme-toggle" type="button" class="btn btn-ghost" aria-label="Toggle dark or light theme">
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <!-- Hero Section -->
+      <section class="hero card">
+        <div class="hero-content">
+          <span class="badge badge-info">Zero-Runtime-Dependency TypeScript</span>
+          <h2 class="hero-title">Validate Linked Art v1.0 JSON-LD &amp; Score Widget Readiness</h2>
+          <p class="hero-desc">
+            Combine strict CIDOC-CRM structural &amp; vocabulary linting with actionable curator diagnostics,
+            exact RFC 6901 JSON Pointer line mapping, SARIF CI output, and readiness scorecards across the
+            <code>@micropasts</code> cultural heritage component ecosystem.
+          </p>
+          <div class="hero-actions">
+            <a href="./workbench.html" class="btn btn-primary">Launch Diagnostic Workbench</a>
+            <a href="./docs.html" class="btn btn-secondary">Read Documentation</a>
+          </div>
+          <div class="install-box">
+            <code>npm install @micropasts/linked-art-validator</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sample Demos Grid -->
+      <section class="section-block" aria-labelledby="demos-heading">
+        <h2 id="demos-heading" class="section-heading">Interactive Sample Presets</h2>
+        <p class="section-sub">Open a museum Linked Art record directly in the interactive diagnostic workbench.</p>
+        <div class="card-grid">
+          <article class="card feature-card">
+            <div class="feature-top">
+              <h3>Getty Museum — Irises</h3>
+              <span class="badge badge-ready">All Ready</span>
+            </div>
+            <p class="scorecard-sub">
+              Full Linked Art v1.0 record with primary name (<code>aat:300404670</code>), numeric dimensions,
+              IIIF Image API service, provenance acquisitions, and WKT coordinates.
+            </p>
+            <a href="./workbench.html?preset=getty" class="btn btn-secondary">Inspect Getty Record &rarr;</a>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-top">
+              <h3>Rijksmuseum — The Night Watch</h3>
+              <span class="badge badge-ready">Timeline &amp; Geo</span>
+            </div>
+            <p class="scorecard-sub">
+              Demonstrates multi-lingual names, production metadata, Amsterdam spatial coordinates, and
+              structured loan/custody provenance events.
+            </p>
+            <a href="./workbench.html?preset=rijksmuseum" class="btn btn-secondary">Inspect Rijksmuseum &rarr;</a>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-top">
+              <h3>Yale Center for British Art</h3>
+              <span class="badge badge-partial">Viewer Ready</span>
+            </div>
+            <p class="scorecard-sub">
+              Clean object metadata record showing how partial readiness checklists guide curators to add
+              provenance or IIIF media links.
+            </p>
+            <a href="./workbench.html?preset=yale" class="btn btn-secondary">Inspect Yale Record &rarr;</a>
+          </article>
+
+          <article class="card feature-card">
+            <div class="feature-top">
+              <h3>Broken Anti-Pattern Record</h3>
+              <span class="badge badge-invalid">12+ Issues</span>
+            </div>
+            <p class="scorecard-sub">
+              Intentionally malformed payload demonstrating string dimensions, inverted TimeSpans, mixed Getty
+              HTTP/HTTPS URIs, circular parts, and one-click line highlighting.
+            </p>
+            <a href="./workbench.html?preset=broken" class="btn btn-secondary">Test Diagnostics &rarr;</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Ecosystem Widgets -->
+      <section class="section-block" aria-labelledby="widgets-heading">
+        <h2 id="widgets-heading" class="section-heading">@micropasts Ecosystem Readiness</h2>
+        <div class="card-grid">
+          <article class="card feature-card">
+            <h3><code>@micropasts/linked-art-viewer</code></h3>
+            <p class="scorecard-sub">Checks primary title, object classification chips, production metadata, materials, numeric dimensions, and IIIF representation chains.</p>
+          </article>
+          <article class="card feature-card">
+            <h3><code>@micropasts/provenance-timeline</code></h3>
+            <p class="scorecard-sub">Checks <code>changed_ownership_through</code>, <code>Acquisition</code>, <code>Move</code>, <code>TransferOfCustody</code>, actors, and ISO-8601 <code>timespan</code> bounds.</p>
+          </article>
+          <article class="card feature-card">
+            <h3><code>@micropasts/linked-art-geotrail</code></h3>
+            <p class="scorecard-sub">Checks <code>Place</code> entities with valid WKT or GeoJSON <code>defined_by</code> coordinates across production and provenance steps.</p>
+          </article>
+          <article class="card feature-card">
+            <h3><code>@micropasts/provenance-analytics</code></h3>
+            <p class="scorecard-sub">Checks persistent HTTP(S) actor URIs (<code>Person</code>/<code>Group</code>), normalized <code>TimeSpan</code> ranges, and classified event types.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Built by <strong>MicroPasts</strong> &middot; MIT License &middot;
+        <a href="./docs.html">Documentation</a> &middot;
+        <a href="./workbench.html">Workbench</a> &middot;
+        <a href="https://github.com/MicroPasts/linked-art-validator" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </footer>
+
+  </body>
+</html>

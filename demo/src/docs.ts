@@ -1,7 +1,7 @@
-import gettingStartedMd from '../../docs/getting-started.md?raw';
-import apiMd from '../../docs/api.md?raw';
-import cliMd from '../../docs/cli.md?raw';
-import widgetReadinessMd from '../../docs/widget-readiness.md?raw';
+import gettingStartedMd from '../../guides/getting-started.md?raw';
+import apiMd from '../../guides/api.md?raw';
+import cliMd from '../../guides/cli.md?raw';
+import widgetReadinessMd from '../../guides/widget-readiness.md?raw';
 import rulesMd from '../../RULES.md?raw';
 
 const DOCS: Record<string, string> = {

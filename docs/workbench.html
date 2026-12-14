@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Diagnostic Workbench — @micropasts/linked-art-validator</title>
+    <script type="module" crossorigin src="./assets/workbench-CHJVPAuO.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/styles-wsFpdeSP.js">
+    <link rel="stylesheet" crossorigin href="./assets/styles-eBaHyFCU.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to diagnostic workbench</a>
+
+    <header class="app-header">
+      <div class="header-inner">
+        <a href="./index.html" class="brand" style="text-decoration:none;color:inherit;">
+          <span class="brand-badge" aria-hidden="true">LA</span>
+          <div>
+            <h1>@micropasts/linked-art-validator</h1>
+            <p class="subtitle">Interactive Diagnostic Workbench</p>
+          </div>
+        </a>
+        <nav class="header-nav" aria-label="Primary navigation">
+          <a href="./index.html" class="nav-link">Overview</a>
+          <a href="./workbench.html" class="nav-link active" aria-current="page">Workbench</a>
+          <a href="./docs.html" class="nav-link">Docs</a>
+          <button id="export-md-btn" type="button" class="btn btn-secondary">Export MD</button>
+          <button id="export-json-btn" type="button" class="btn btn-secondary">Export JSON</button>
+          <button id="theme-toggle" type="button" class="btn btn-ghost" aria-label="Toggle dark or light theme">
+            Theme
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="container">
+      <!-- Input Controls Bar -->
+      <section class="input-toolbar" aria-label="Record input options">
+        <div class="toolbar-group">
+          <label for="preset-select" class="toolbar-label">Sample Preset</label>
+          <select id="preset-select" class="select-control">
+            <option value="getty">Getty Museum — Irises (All Widgets Ready)</option>
+            <option value="yale">Yale Center for British Art — Landscape Study</option>
+            <option value="rijksmuseum">Rijksmuseum — The Night Watch</option>
+            <option value="broken">Broken Anti-Pattern Record (Test Diagnostics)</option>
+          </select>
+        </div>
+
+        <form id="fetch-form" class="toolbar-group fetch-group">
+          <label for="remote-uri" class="toolbar-label">Fetch Remote URI</label>
+          <div class="inline-form">
+            <input
+              id="remote-uri"
+              type="url"
+              class="text-input"
+              placeholder="https://data.getty.edu/museum/collection/object/..."
+            />
+            <button type="submit" class="btn btn-primary">Fetch</button>
+          </div>
+        </form>
+
+        <div class="toolbar-group">
+          <label for="batch-upload" class="toolbar-label">Batch Audit (.json / .jsonld)</label>
+          <input id="batch-upload" type="file" accept=".json,.jsonld,application/json" multiple class="file-input" />
+        </div>
+      </section>
+
+      <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+      <!-- Batch Audit Summary -->
+      <section id="batch-panel" class="card batch-panel" aria-label="Batch audit results" hidden>
+        <div class="card-header">
+          <h2>Collection Batch Audit</h2>
+          <button id="close-batch-btn" type="button" class="btn btn-ghost">Close</button>
+        </div>
+        <div id="batch-table-wrap" class="table-wrap"></div>
+      </section>
+
+      <!-- Readiness Scorecard Row -->
+      <section class="scorecard-grid" aria-label="Conformance and widget readiness scorecards" id="scorecard-grid"></section>
+
+      <!-- Main Split Workbench -->
+      <div class="workbench">
+        <section class="card editor-pane" aria-label="JSON-LD payload editor">
+          <div class="card-header">
+            <h2>Linked Art JSON-LD Payload</h2>
+            <div class="editor-actions">
+              <button id="format-json-btn" type="button" class="btn btn-ghost">Format JSON</button>
+              <button id="validate-btn" type="button" class="btn btn-primary">Validate</button>
+            </div>
+          </div>
+          <div class="editor-wrapper">
+            <textarea
+              id="json-input"
+              class="json-textarea"
+              spellcheck="false"
+              aria-label="Linked Art JSON-LD input"
+            ></textarea>
+          </div>
+          <div id="highlight-preview" class="code-line-preview" aria-live="polite" hidden></div>
+        </section>
+
+        <section class="card inspector-pane" aria-label="Diagnostic results">
+          <div class="tabs" role="tablist" aria-label="Diagnostic views">
+            <button
+              id="tab-issues"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-issues"
+              class="tab-btn active"
+              type="button"
+            >
+              Issue Inspector <span id="issue-count-badge" class="pill">0</span>
+            </button>
+            <button
+              id="tab-readiness"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-readiness"
+              class="tab-btn"
+              type="button"
+            >
+              Widget Checklists
+            </button>
+            <button
+              id="tab-preview"
+              role="tab"
+              aria-selected="false"
+              aria-controls="panel-preview"
+              class="tab-btn"
+              type="button"
+            >
+              Live Render Preview
+            </button>
+          </div>
+
+          <div id="panel-issues" role="tabpanel" aria-labelledby="tab-issues" class="tab-panel">
+            <div class="filter-bar">
+              <label>
+                <span class="sr-only">Filter by severity</span>
+                <select id="filter-severity" class="select-control">
+                  <option value="all">All Severities</option>
+                  <option value="error">Errors only</option>
+                  <option value="warning">Warnings only</option>
+                  <option value="info">Info only</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Filter by category</span>
+                <select id="filter-category" class="select-control">
+                  <option value="all">All Categories</option>
+                  <option value="Structure">Structure</option>
+                  <option value="Vocabulary">Vocabulary</option>
+                  <option value="TimeSpan">TimeSpan</option>
+                  <option value="Spatial">Spatial</option>
+                  <option value="IIIF">IIIF</option>
+                  <option value="Reference">Reference</option>
+                </select>
+              </label>
+            </div>
+            <div id="issues-list" class="issues-list"></div>
+          </div>
+
+          <div id="panel-readiness" role="tabpanel" aria-labelledby="tab-readiness" class="tab-panel" hidden>
+            <div id="readiness-details" class="readiness-details"></div>
+          </div>
+
+          <div id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" class="tab-panel" hidden>
+            <div id="live-preview-container" class="live-preview-container"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <p>
+        Built by <strong>MicroPasts</strong> &middot;
+        <a href="./index.html">Overview</a> &middot;
+        <a href="./docs.html">Documentation</a> &middot;
+        <a href="https://github.com/MicroPasts/linked-art-validator" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </p>
+    </footer>
+
+  </body>
+</html>
