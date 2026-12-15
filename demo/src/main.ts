@@ -336,19 +336,23 @@ filterCategory.addEventListener('change', () => {
   if (currentResult) renderIssues(currentResult);
 });
 
-fetchForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const url = remoteUriInput.value.trim();
-  if (!url) return;
-  showBanner(`Fetching ${url}...`);
+async function fetchAndValidateUrl(url: string): Promise<void> {
+  const trimmed = url.trim();
+  if (!trimmed) return;
+  remoteUriInput.value = trimmed;
+  showBanner(`Fetching ${trimmed}...`);
   try {
-    const res = await fetch(url, { headers: { Accept: 'application/ld+json, application/json' } });
+    const res = await fetch(trimmed, { headers: { Accept: 'application/ld+json, application/json' } });
     if (!res.ok) {
-      showBanner(`HTTP ${res.status} ${res.statusText} while fetching ${url}.`);
+      showBanner(`HTTP ${res.status} ${res.statusText} while fetching ${trimmed}.`);
       return;
     }
     const text = await res.text();
-    jsonInput.value = text;
+    try {
+      jsonInput.value = JSON.stringify(JSON.parse(text), null, 2);
+    } catch {
+      jsonInput.value = text;
+    }
     hideBanner();
     runValidation();
   } catch (err) {
@@ -356,6 +360,18 @@ fetchForm.addEventListener('submit', async (e) => {
       `Could not fetch URI (${err instanceof Error ? err.message : String(err)}). Many museum endpoints restrict browser CORS; try downloading the JSON-LD file or using the CLI.`,
     );
   }
+}
+
+fetchForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const url = remoteUriInput.value.trim();
+  if (!url) return;
+  const nextUrl = new URL(window.location.href);
+  nextUrl.searchParams.delete('preset');
+  nextUrl.searchParams.delete('json');
+  nextUrl.searchParams.set('url', url);
+  window.history.replaceState(null, '', nextUrl.toString());
+  await fetchAndValidateUrl(url);
 });
 
 batchUpload.addEventListener('change', async () => {
@@ -443,10 +459,24 @@ tabButtons.forEach((btn) => {
   });
 });
 
-// Initialize from ?preset= query param or default to Getty preset
+// Initialize from ?json=, ?url= / ?uri=, or ?preset= query params (default: Getty preset)
 const initialParams = new URLSearchParams(window.location.search);
+const inlineJsonParam = initialParams.get('json');
+const remoteUrlParam = initialParams.get('url') ?? initialParams.get('uri');
 const requestedPreset = initialParams.get('preset');
-const activePreset = requestedPreset && PRESETS[requestedPreset] ? requestedPreset : 'getty';
-presetSelect.value = activePreset;
-jsonInput.value = PRESETS[activePreset] ?? '{}';
-runValidation();
+
+if (inlineJsonParam !== null && inlineJsonParam.trim() !== '') {
+  try {
+    jsonInput.value = JSON.stringify(JSON.parse(inlineJsonParam), null, 2);
+  } catch {
+    jsonInput.value = inlineJsonParam;
+  }
+  runValidation();
+} else if (remoteUrlParam !== null && remoteUrlParam.trim() !== '') {
+  void fetchAndValidateUrl(remoteUrlParam);
+} else {
+  const activePreset = requestedPreset && PRESETS[requestedPreset] ? requestedPreset : 'getty';
+  presetSelect.value = activePreset;
+  jsonInput.value = PRESETS[activePreset] ?? '{}';
+  runValidation();
+}
