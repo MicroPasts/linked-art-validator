@@ -26,7 +26,7 @@ const rawJson = `{
   "id": "https://example.org/object/1",
   "type": "HumanMadeObject",
   "identified_by": [{ "type": "Name", "content": "Bronze Axe Head" }],
-  "classified_as": [{ "id": "http://vocab.getty.edu/aat/300024664", "type": "Type", "_label": "axes (tools)" }]
+  "classified_as": [{ "id": "https://vocab.getty.edu/aat/300024664", "type": "Type", "_label": "axes (tools)" }]
 }`;
 
 const result = validateLinkedArt(rawJson);

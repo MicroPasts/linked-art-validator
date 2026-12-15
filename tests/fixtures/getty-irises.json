@@ -5,12 +5,12 @@
   "_label": "Irises",
   "classified_as": [
     {
-      "id": "http://vocab.getty.edu/aat/300033618",
+      "id": "https://vocab.getty.edu/aat/300033618",
       "type": "Type",
       "_label": "paintings (visual works)"
     },
     {
-      "id": "http://vocab.getty.edu/aat/300133025",
+      "id": "https://vocab.getty.edu/aat/300133025",
       "type": "Type",
       "_label": "works of art"
     }
@@ -21,7 +21,7 @@
       "content": "Irises",
       "classified_as": [
         {
-          "id": "http://vocab.getty.edu/aat/300404670",
+          "id": "https://vocab.getty.edu/aat/300404670",
           "type": "Type",
           "_label": "Primary Name"
         }
@@ -36,7 +36,7 @@
       "content": "90.PA.20",
       "classified_as": [
         {
-          "id": "http://vocab.getty.edu/aat/300312355",
+          "id": "https://vocab.getty.edu/aat/300312355",
           "type": "Type",
           "_label": "accession numbers"
         }
@@ -49,7 +49,7 @@
       "content": "Painted by Vincent van Gogh in May 1889 at the Saint-Paul-de-Mausole asylum in Saint-Rémy-de-Provence.",
       "classified_as": [
         {
-          "id": "http://vocab.getty.edu/aat/300435416",
+          "id": "https://vocab.getty.edu/aat/300435416",
           "type": "Type",
           "_label": "Description"
         }
@@ -58,12 +58,12 @@
   ],
   "made_of": [
     {
-      "id": "http://vocab.getty.edu/aat/300015050",
+      "id": "https://vocab.getty.edu/aat/300015050",
       "type": "Material",
       "_label": "oil paint"
     },
     {
-      "id": "http://vocab.getty.edu/aat/300014078",
+      "id": "https://vocab.getty.edu/aat/300014078",
       "type": "Material",
       "_label": "canvas"
     }
@@ -73,13 +73,13 @@
       "type": "Dimension",
       "value": 74.3,
       "unit": {
-        "id": "http://vocab.getty.edu/aat/300379098",
+        "id": "https://vocab.getty.edu/aat/300379098",
         "type": "MeasurementUnit",
         "_label": "centimeters"
       },
       "classified_as": [
         {
-          "id": "http://vocab.getty.edu/aat/300055644",
+          "id": "https://vocab.getty.edu/aat/300055644",
           "type": "Type",
           "_label": "height"
         }
@@ -89,13 +89,13 @@
       "type": "Dimension",
       "value": 94.3,
       "unit": {
-        "id": "http://vocab.getty.edu/aat/300379098",
+        "id": "https://vocab.getty.edu/aat/300379098",
         "type": "MeasurementUnit",
         "_label": "centimeters"
       },
       "classified_as": [
         {
-          "id": "http://vocab.getty.edu/aat/300055647",
+          "id": "https://vocab.getty.edu/aat/300055647",
           "type": "Type",
           "_label": "width"
         }
@@ -106,7 +106,7 @@
     "type": "Production",
     "carried_out_by": [
       {
-        "id": "http://vocab.getty.edu/ulan/500115588",
+        "id": "https://vocab.getty.edu/ulan/500115588",
         "type": "Person",
         "_label": "Vincent van Gogh"
       }
@@ -118,7 +118,7 @@
     },
     "took_place_at": [
       {
-        "id": "http://vocab.getty.edu/tgn/7008776",
+        "id": "https://vocab.getty.edu/tgn/7008776",
         "type": "Place",
         "_label": "Saint-Rémy-de-Provence, France",
         "defined_by": "POINT(4.8317 43.7893)"
@@ -126,14 +126,14 @@
     ],
     "classified_as": [
       {
-        "id": "http://vocab.getty.edu/aat/300054216",
+        "id": "https://vocab.getty.edu/aat/300054216",
         "type": "Type",
         "_label": "painting (image-making)"
       }
     ]
   },
   "current_location": {
-    "id": "http://vocab.getty.edu/tgn/7023900",
+    "id": "https://vocab.getty.edu/tgn/7023900",
     "type": "Place",
     "_label": "Los Angeles, California",
     "defined_by": "POINT(-118.4741 34.0780)"
@@ -144,7 +144,7 @@
       "_label": "Acquisition by the J. Paul Getty Museum",
       "classified_as": [
         {
-          "id": "http://vocab.getty.edu/aat/300077989",
+          "id": "https://vocab.getty.edu/aat/300077989",
           "type": "Type",
           "_label": "purchase"
         }
@@ -163,14 +163,14 @@
       ],
       "transferred_title_to": [
         {
-          "id": "http://vocab.getty.edu/ulan/500115988",
+          "id": "https://vocab.getty.edu/ulan/500115988",
           "type": "Group",
           "_label": "J. Paul Getty Museum"
         }
       ],
       "took_place_at": [
         {
-          "id": "http://vocab.getty.edu/tgn/7023900",
+          "id": "https://vocab.getty.edu/tgn/7023900",
           "type": "Place",
           "_label": "Los Angeles, California",
           "defined_by": "POINT(-118.4741 34.0780)"

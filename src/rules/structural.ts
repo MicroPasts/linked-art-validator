@@ -177,7 +177,7 @@ export function runStructuralRules(doc: JsonObject): ValidationIssue[] {
           path,
           message: 'Dimension node is missing numeric "value".',
           explanation: 'A Linked Art Dimension requires a numeric "value" and a "unit" (MeasurementUnit).',
-          fix: `{ "type": "Dimension", "value": 45.5, "unit": { "id": "http://vocab.getty.edu/aat/300379098", "type": "MeasurementUnit", "_label": "centimeters" } }`,
+          fix: `{ "type": "Dimension", "value": 45.5, "unit": { "id": "https://vocab.getty.edu/aat/300379098", "type": "MeasurementUnit", "_label": "centimeters" } }`,
         });
       } else if (typeof val !== 'number' || Number.isNaN(val)) {
         issues.push({
@@ -315,7 +315,7 @@ export function runStructuralRules(doc: JsonObject): ValidationIssue[] {
             message: `Multiple Name entries (${nameNodes.length}) found without a primary name qualifier (aat:${AAT_PRIMARY_NAME}).`,
             explanation:
               'When an entity has multiple Name entries, Linked Art recommends marking the preferred display title with Getty AAT 300404670 ("primary name"). Without it, @micropasts/linked-art-viewer falls back to the first Name entry.',
-            fix: `"classified_as": [{ "id": "http://vocab.getty.edu/aat/${AAT_PRIMARY_NAME}", "type": "Type", "_label": "Primary Name" }]`,
+            fix: `"classified_as": [{ "id": "https://vocab.getty.edu/aat/${AAT_PRIMARY_NAME}", "type": "Type", "_label": "Primary Name" }]`,
           });
         }
       }

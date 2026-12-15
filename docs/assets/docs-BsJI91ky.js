@@ -26,7 +26,7 @@ const rawJson = \`{
   "id": "https://example.org/object/1",
   "type": "HumanMadeObject",
   "identified_by": [{ "type": "Name", "content": "Bronze Axe Head" }],
-  "classified_as": [{ "id": "http://vocab.getty.edu/aat/300024664", "type": "Type", "_label": "axes (tools)" }]
+  "classified_as": [{ "id": "https://vocab.getty.edu/aat/300024664", "type": "Type", "_label": "axes (tools)" }]
 }\`;
 
 const result = validateLinkedArt(rawJson);
@@ -47,4 +47,4 @@ Passing the **raw JSON string** (rather than a pre-parsed object) enables exact 
 `),e=[];let o=!1,p=[],l=!1,c=!1,d=!1;const r=()=>{l&&(e.push("</ul>"),l=!1)},u=()=>{c&&(e.push("</tbody></table></div>"),c=!1,d=!1)};for(const f of s){const t=f.trimEnd();if(t.startsWith("```")){r(),u(),o?(e.push(`<pre class="docs-pre"><code>${y(p.join(`
 `))}</code></pre>`),o=!1):(o=!0,p=[]);continue}if(o){p.push(f);continue}if(t.trim()===""){r(),u();continue}if(t.startsWith("|")&&t.endsWith("|")){r();const m=t.slice(1,-1).split("|").map(i=>i.trim());if(m.every(i=>/^[-:]+$/.test(i))){d=!0;continue}c?d&&e.push(`<tr>${m.map(i=>`<td>${a(i)}</td>`).join("")}</tr>`):(c=!0,d=!1,e.push('<div class="table-wrap"><table><thead><tr>'),e.push(m.map(i=>`<th>${a(i)}</th>`).join("")),e.push("</tr></thead><tbody>"));continue}u(),t.startsWith("# ")?(r(),e.push(`<h1>${a(t.slice(2))}</h1>`)):t.startsWith("## ")?(r(),e.push(`<h2>${a(t.slice(3))}</h2>`)):t.startsWith("### ")?(r(),e.push(`<h3>${a(t.slice(4))}</h3>`)):t.startsWith("- ")?(l||(l=!0,e.push("<ul>")),e.push(`<li>${a(t.slice(2))}</li>`)):(r(),e.push(`<p>${a(t)}</p>`))}return r(),u(),e.join(`
 `)}const T=document.getElementById("docs-article"),I=Array.from(document.querySelectorAll(".docs-nav-btn")),g=document.getElementById("theme-toggle");function v(n){const s=h[n]??h["getting-started"];T.innerHTML=_(s),I.forEach(e=>e.classList.toggle("active",e.dataset.doc===n))}I.forEach(n=>{n.addEventListener("click",()=>{const s=n.dataset.doc??"getting-started";history.replaceState(null,"",`?doc=${s}`),v(s)})});g==null||g.addEventListener("click",()=>{const n=document.documentElement;n.setAttribute("data-theme",n.getAttribute("data-theme")==="dark"?"light":"dark")});const C=new URLSearchParams(window.location.search);v(C.get("doc")??"getting-started");
-//# sourceMappingURL=docs-DeARfdOt.js.map
+//# sourceMappingURL=docs-BsJI91ky.js.map

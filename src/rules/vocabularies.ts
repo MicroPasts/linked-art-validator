@@ -5,9 +5,9 @@ import { asArray, isPlainObject, isValidUriOrUrn, walkJsonObjects } from '../cor
 const VOCAB_PROPERTIES = new Set(['classified_as', 'technique', 'made_of', 'unit']);
 
 const KNOWN_AUTHORITY_PATTERNS: Array<{ name: string; regex: RegExp; canonicalScheme?: 'http:' | 'https:' }> = [
-  { name: 'Getty AAT', regex: /^https?:\/\/vocab\.getty\.edu\/aat\/\d+\/?$/i, canonicalScheme: 'http:' },
-  { name: 'Getty ULAN', regex: /^https?:\/\/vocab\.getty\.edu\/ulan\/\d+\/?$/i, canonicalScheme: 'http:' },
-  { name: 'Getty TGN', regex: /^https?:\/\/vocab\.getty\.edu\/tgn\/\d+\/?$/i, canonicalScheme: 'http:' },
+  { name: 'Getty AAT', regex: /^https?:\/\/vocab\.getty\.edu\/aat\/\d+\/?$/i, canonicalScheme: 'https:' },
+  { name: 'Getty ULAN', regex: /^https?:\/\/vocab\.getty\.edu\/ulan\/\d+\/?$/i, canonicalScheme: 'https:' },
+  { name: 'Getty TGN', regex: /^https?:\/\/vocab\.getty\.edu\/tgn\/\d+\/?$/i, canonicalScheme: 'https:' },
   { name: 'Wikidata', regex: /^https?:\/\/(www\.)?wikidata\.org\/(entity|wiki)\/Q\d+\/?$/i, canonicalScheme: 'https:' },
   { name: 'RightsStatements.org', regex: /^https?:\/\/rightsstatements\.org\/vocab\/[A-Za-z0-9-]+\/\d+\.\d+\/?$/i, canonicalScheme: 'http:' },
   { name: 'Creative Commons', regex: /^https?:\/\/creativecommons\.org\/(licenses|publicdomain)\/.+/i, canonicalScheme: 'https:' },
@@ -40,7 +40,7 @@ export function runVocabularyRules(doc: JsonObject): ValidationIssue[] {
           message: `Non-URI string "${id}" used as "id".`,
           explanation:
             'Human-readable labels (e.g., "oil on canvas" or "centimeters") must not be placed in "id". Use a controlled vocabulary URI (such as Getty AAT) in "id" and put the human-readable string in "_label".',
-          fix: `{ "id": "http://vocab.getty.edu/aat/...", "type": "${String(node['type'] ?? 'Type')}", "_label": ${JSON.stringify(id)} }`,
+          fix: `{ "id": "https://vocab.getty.edu/aat/...", "type": "${String(node['type'] ?? 'Type')}", "_label": ${JSON.stringify(id)} }`,
         });
       } else {
         // Track Getty HTTP vs HTTPS scheme consistency
@@ -101,7 +101,7 @@ export function runVocabularyRules(doc: JsonObject): ValidationIssue[] {
               path: joinPointer(itemPath, 'id'),
               message: `Malformed Getty AAT URI "${id}".`,
               explanation:
-                'Getty AAT URIs should follow the pattern "http://vocab.getty.edu/aat/<numeric-id>" without file extensions like .json or .html.',
+                'Getty AAT URIs should follow the pattern "https://vocab.getty.edu/aat/<numeric-id>" without file extensions like .json or .html.',
               fix: `"id": "${id.replace(/\.(json|html|rdf|xml)$/i, '')}"`,
             });
           }
@@ -118,7 +118,7 @@ export function runVocabularyRules(doc: JsonObject): ValidationIssue[] {
               path: joinPointer(itemPath, 'id'),
               message: `MeasurementUnit "${id}" is not a standard Getty AAT or Wikidata URI.`,
               explanation:
-                'Using Getty AAT measurement units (e.g., http://vocab.getty.edu/aat/300379098 for centimeters) improves interoperability across Linked Art viewers.',
+                'Using Getty AAT measurement units (e.g., https://vocab.getty.edu/aat/300379098 for centimeters) improves interoperability across Linked Art viewers.',
             });
           }
         }
@@ -135,8 +135,8 @@ export function runVocabularyRules(doc: JsonObject): ValidationIssue[] {
       path: '/',
       message: 'Mixed HTTP and HTTPS schemes detected for Getty Vocabulary URIs (vocab.getty.edu).',
       explanation:
-        'Getty Vocabulary canonical Linked Data URIs use "http://vocab.getty.edu/...". Mixing http:// and https:// breaks exact URI matching in analytics and SPARQL/graph deduplication.',
-      fix: 'Normalize all Getty Vocabulary URIs to "http://vocab.getty.edu/..." consistently.',
+        'Getty Vocabulary canonical Linked Data URIs use "https://vocab.getty.edu/...". Mixing http:// and https:// breaks exact URI matching in analytics and SPARQL/graph deduplication.',
+      fix: 'Normalize all Getty Vocabulary URIs to "https://vocab.getty.edu/..." consistently.',
     });
   }
 

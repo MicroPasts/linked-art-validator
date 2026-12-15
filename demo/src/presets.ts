@@ -8,7 +8,7 @@ const yaleLandscape = {
   _label: 'Hadleigh Castle, The Mouth of the Thames',
   classified_as: [
     {
-      id: 'http://vocab.getty.edu/aat/300033618',
+      id: 'https://vocab.getty.edu/aat/300033618',
       type: 'Type',
       _label: 'paintings (visual works)',
     },
@@ -19,7 +19,7 @@ const yaleLandscape = {
       content: 'Hadleigh Castle, The Mouth of the Thames--Morning after a Stormy Night',
       classified_as: [
         {
-          id: 'http://vocab.getty.edu/aat/300404670',
+          id: 'https://vocab.getty.edu/aat/300404670',
           type: 'Type',
           _label: 'Primary Name',
         },
@@ -28,7 +28,7 @@ const yaleLandscape = {
   ],
   made_of: [
     {
-      id: 'http://vocab.getty.edu/aat/300015050',
+      id: 'https://vocab.getty.edu/aat/300015050',
       type: 'Material',
       _label: 'oil paint',
     },
@@ -38,13 +38,13 @@ const yaleLandscape = {
       type: 'Dimension',
       value: 121.9,
       unit: {
-        id: 'http://vocab.getty.edu/aat/300379098',
+        id: 'https://vocab.getty.edu/aat/300379098',
         type: 'MeasurementUnit',
         _label: 'centimeters',
       },
       classified_as: [
         {
-          id: 'http://vocab.getty.edu/aat/300055644',
+          id: 'https://vocab.getty.edu/aat/300055644',
           type: 'Type',
           _label: 'height',
         },
@@ -55,7 +55,7 @@ const yaleLandscape = {
     type: 'Production',
     carried_out_by: [
       {
-        id: 'http://vocab.getty.edu/ulan/500115382',
+        id: 'https://vocab.getty.edu/ulan/500115382',
         type: 'Person',
         _label: 'John Constable',
       },
@@ -67,7 +67,7 @@ const yaleLandscape = {
     },
     took_place_at: [
       {
-        id: 'http://vocab.getty.edu/tgn/7011781',
+        id: 'https://vocab.getty.edu/tgn/7011781',
         type: 'Place',
         _label: 'London, England',
         defined_by: 'POINT(-0.1276 51.5072)',
@@ -83,7 +83,7 @@ const rijksmuseumNightWatch = {
   _label: 'The Night Watch',
   classified_as: [
     {
-      id: 'http://vocab.getty.edu/aat/300033618',
+      id: 'https://vocab.getty.edu/aat/300033618',
       type: 'Type',
       _label: 'paintings (visual works)',
     },
@@ -94,7 +94,7 @@ const rijksmuseumNightWatch = {
       content: 'The Night Watch',
       classified_as: [
         {
-          id: 'http://vocab.getty.edu/aat/300404670',
+          id: 'https://vocab.getty.edu/aat/300404670',
           type: 'Type',
           _label: 'Primary Name',
         },
@@ -107,12 +107,12 @@ const rijksmuseumNightWatch = {
   ],
   made_of: [
     {
-      id: 'http://vocab.getty.edu/aat/300015050',
+      id: 'https://vocab.getty.edu/aat/300015050',
       type: 'Material',
       _label: 'oil paint',
     },
     {
-      id: 'http://vocab.getty.edu/aat/300014078',
+      id: 'https://vocab.getty.edu/aat/300014078',
       type: 'Material',
       _label: 'canvas',
     },
@@ -122,7 +122,7 @@ const rijksmuseumNightWatch = {
       type: 'Dimension',
       value: 379.5,
       unit: {
-        id: 'http://vocab.getty.edu/aat/300379098',
+        id: 'https://vocab.getty.edu/aat/300379098',
         type: 'MeasurementUnit',
         _label: 'centimeters',
       },
@@ -132,7 +132,7 @@ const rijksmuseumNightWatch = {
     type: 'Production',
     carried_out_by: [
       {
-        id: 'http://vocab.getty.edu/ulan/500011051',
+        id: 'https://vocab.getty.edu/ulan/500011051',
         type: 'Person',
         _label: 'Rembrandt van Rijn',
       },
@@ -144,7 +144,7 @@ const rijksmuseumNightWatch = {
     },
     took_place_at: [
       {
-        id: 'http://vocab.getty.edu/tgn/7006952',
+        id: 'https://vocab.getty.edu/tgn/7006952',
         type: 'Place',
         _label: 'Amsterdam, Netherlands',
         defined_by: 'POINT(4.8952 52.3702)',
@@ -157,7 +157,7 @@ const rijksmuseumNightWatch = {
       _label: 'Loan to Rijksmuseum by City of Amsterdam',
       classified_as: [
         {
-          id: 'http://vocab.getty.edu/aat/300417642',
+          id: 'https://vocab.getty.edu/aat/300417642',
           type: 'Type',
           _label: 'loan',
         },
@@ -176,14 +176,14 @@ const rijksmuseumNightWatch = {
       ],
       transferred_title_to: [
         {
-          id: 'http://vocab.getty.edu/ulan/500246547',
+          id: 'https://vocab.getty.edu/ulan/500246547',
           type: 'Group',
           _label: 'Rijksmuseum',
         },
       ],
       took_place_at: [
         {
-          id: 'http://vocab.getty.edu/tgn/7006952',
+          id: 'https://vocab.getty.edu/tgn/7006952',
           type: 'Place',
           _label: 'Rijksmuseum, Amsterdam',
           defined_by: 'POINT(4.8852 52.3600)',
