@@ -88,6 +88,12 @@ See [RULES.md](./RULES.md) for the complete rule reference table (`LA-STRUCT-*`,
 
 ---
 
+## Interactive Workbench
+
+The [workbench](https://micropasts.github.io/linked-art-validator/workbench.html) accepts generator links with a `#json-gz=` Base64URL-encoded gzip JSON payload and loads and validates the record automatically. It also accepts the generator's uncompressed Base64URL fallback and its own `#z=` compressed share links. URL fragments stay in the browser rather than being sent to the server.
+
+---
+
 ## Development
 
 ```bash
@@ -96,7 +102,7 @@ npm test          # Run Vitest unit & CLI test suite
 npm run typecheck # Strict TypeScript check
 npm run build     # Build ES/UMD library, CLI binary, and .d.ts types
 npm run dev       # Launch interactive diagnostic workbench locally
-npm run build:demo # Build static GitHub Pages bundle into demo/dist
+npm run build:demo # Build static GitHub Pages bundle into docs
 ```
 
 ---

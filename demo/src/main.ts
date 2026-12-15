@@ -5,6 +5,7 @@ import {
   type WidgetId,
 } from '@micropasts/linked-art-validator';
 import { PRESETS } from './presets.js';
+import { decodeHashPayload } from './hash-payload.js';
 
 const jsonInput = document.getElementById('json-input') as HTMLTextAreaElement;
 const presetSelect = document.getElementById('preset-select') as HTMLSelectElement;
@@ -39,29 +40,6 @@ async function compressToBase64Url(text: string): Promise<string> {
     binary += String.fromCharCode(compressed[i]!);
   }
   return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-}
-
-async function decompressFromBase64Url(encoded: string): Promise<string> {
-  const cleaned = decodeURIComponent(encoded).trim().replace(/\s+/g, '');
-  const base64 = cleaned.replace(/-/g, '+').replace(/_/g, '/');
-  const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
-  const binary = atob(padded);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-
-  const formats: CompressionFormat[] = ['gzip', 'deflate', 'deflate-raw'];
-  let lastErr: unknown;
-  for (const format of formats) {
-    try {
-      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
-      return await new Response(stream).text();
-    } catch (err) {
-      lastErr = err;
-    }
-  }
-  throw lastErr instanceof Error ? lastErr : new Error('Unsupported compressed payload');
 }
 
 let currentResult: ValidationResult | null = null;
@@ -522,15 +500,9 @@ tabButtons.forEach((btn) => {
 });
 
 async function loadFromCompressedHash(): Promise<boolean> {
-  const rawHash = window.location.hash.replace(/^#/, '');
-  if (!rawHash) return false;
-
-  const hashParams = new URLSearchParams(rawHash);
-  const encoded = hashParams.get('z') ?? (rawHash.startsWith('z=') ? rawHash.slice(2) : null);
-  if (!encoded || !encoded.trim()) return false;
-
   try {
-    const text = await decompressFromBase64Url(encoded);
+    const text = await decodeHashPayload(window.location.hash);
+    if (text === null) return false;
     try {
       jsonInput.value = JSON.stringify(JSON.parse(text), null, 2);
     } catch {
@@ -541,7 +513,7 @@ async function loadFromCompressedHash(): Promise<boolean> {
     runValidation();
     return true;
   } catch (err) {
-    showBanner(`Could not decode compressed #z= URL hash: ${err instanceof Error ? err.message : String(err)}`);
+    showBanner(`Could not decode URL hash payload: ${err instanceof Error ? err.message : String(err)}`);
     return false;
   }
 }
@@ -550,7 +522,7 @@ window.addEventListener('hashchange', () => {
   void loadFromCompressedHash();
 });
 
-// Initialize from #z=, ?json=, ?url= / ?uri=, or ?preset= (default: Getty preset)
+// Initialize from #z= / #json-gz=, ?json=, ?url= / ?uri=, or ?preset= (default: Getty preset)
 async function initWorkbench(): Promise<void> {
   if (await loadFromCompressedHash()) return;
 
