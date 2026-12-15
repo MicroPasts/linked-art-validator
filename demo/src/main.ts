@@ -42,15 +42,26 @@ async function compressToBase64Url(text: string): Promise<string> {
 }
 
 async function decompressFromBase64Url(encoded: string): Promise<string> {
-  const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+  const cleaned = decodeURIComponent(encoded).trim().replace(/\s+/g, '');
+  const base64 = cleaned.replace(/-/g, '+').replace(/_/g, '/');
   const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
   const binary = atob(padded);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) {
     bytes[i] = binary.charCodeAt(i);
   }
-  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-  return await new Response(stream).text();
+
+  const formats: CompressionFormat[] = ['gzip', 'deflate', 'deflate-raw'];
+  let lastErr: unknown;
+  for (const format of formats) {
+    try {
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(format));
+      return await new Response(stream).text();
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error('Unsupported compressed payload');
 }
 
 let currentResult: ValidationResult | null = null;
@@ -511,10 +522,13 @@ tabButtons.forEach((btn) => {
 });
 
 async function loadFromCompressedHash(): Promise<boolean> {
-  const hash = window.location.hash;
-  if (!hash.startsWith('#z=')) return false;
-  const encoded = hash.slice(3).trim();
-  if (!encoded) return false;
+  const rawHash = window.location.hash.replace(/^#/, '');
+  if (!rawHash) return false;
+
+  const hashParams = new URLSearchParams(rawHash);
+  const encoded = hashParams.get('z') ?? (rawHash.startsWith('z=') ? rawHash.slice(2) : null);
+  if (!encoded || !encoded.trim()) return false;
+
   try {
     const text = await decompressFromBase64Url(encoded);
     try {
@@ -522,7 +536,8 @@ async function loadFromCompressedHash(): Promise<boolean> {
     } catch {
       jsonInput.value = text;
     }
-    hideBanner();
+    jsonInput.dispatchEvent(new Event('input', { bubbles: true }));
+    showBanner('Loaded and validated Linked Art JSON-LD from compressed URL hash.');
     runValidation();
     return true;
   } catch (err) {
