@@ -27,7 +27,31 @@ const validateBtn = document.getElementById('validate-btn') as HTMLButtonElement
 const formatJsonBtn = document.getElementById('format-json-btn') as HTMLButtonElement;
 const exportMdBtn = document.getElementById('export-md-btn') as HTMLButtonElement;
 const exportJsonBtn = document.getElementById('export-json-btn') as HTMLButtonElement;
+const shareLinkBtn = document.getElementById('share-link-btn') as HTMLButtonElement;
 const themeToggle = document.getElementById('theme-toggle') as HTMLButtonElement;
+
+async function compressToBase64Url(text: string): Promise<string> {
+  const bytes = new TextEncoder().encode(text);
+  const stream = new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+  const compressed = new Uint8Array(await new Response(stream).arrayBuffer());
+  let binary = '';
+  for (let i = 0; i < compressed.length; i++) {
+    binary += String.fromCharCode(compressed[i]!);
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+async function decompressFromBase64Url(encoded: string): Promise<string> {
+  const base64 = encoded.replace(/-/g, '+').replace(/_/g, '/');
+  const padded = base64 + '='.repeat((4 - (base64.length % 4)) % 4);
+  const binary = atob(padded);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+  const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return await new Response(stream).text();
+}
 
 let currentResult: ValidationResult | null = null;
 
@@ -435,6 +459,33 @@ exportJsonBtn.addEventListener('click', () => {
   downloadFile('linked-art-audit.json', JSON.stringify(currentResult, null, 2), 'application/json');
 });
 
+shareLinkBtn.addEventListener('click', async () => {
+  const raw = jsonInput.value.trim();
+  if (!raw) return;
+  try {
+    // Minify valid JSON before compressing for shortest possible hash
+    let payload = raw;
+    try {
+      payload = JSON.stringify(JSON.parse(raw));
+    } catch {
+      // keep raw text if invalid JSON
+    }
+    const encoded = await compressToBase64Url(payload);
+    const shareUrl = new URL(window.location.href);
+    shareUrl.search = '';
+    shareUrl.hash = `z=${encoded}`;
+    window.history.replaceState(null, '', shareUrl.toString());
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(shareUrl.toString());
+      showBanner(`Copied compressed share link (${shareUrl.toString().length} chars) to clipboard.`);
+    } else {
+      showBanner(`Updated URL hash with compressed payload (${shareUrl.toString().length} chars).`);
+    }
+  } catch (err) {
+    showBanner(`Could not create share link: ${err instanceof Error ? err.message : String(err)}`);
+  }
+});
+
 themeToggle.addEventListener('click', () => {
   const root = document.documentElement;
   const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -459,24 +510,55 @@ tabButtons.forEach((btn) => {
   });
 });
 
-// Initialize from ?json=, ?url= / ?uri=, or ?preset= query params (default: Getty preset)
-const initialParams = new URLSearchParams(window.location.search);
-const inlineJsonParam = initialParams.get('json');
-const remoteUrlParam = initialParams.get('url') ?? initialParams.get('uri');
-const requestedPreset = initialParams.get('preset');
-
-if (inlineJsonParam !== null && inlineJsonParam.trim() !== '') {
+async function loadFromCompressedHash(): Promise<boolean> {
+  const hash = window.location.hash;
+  if (!hash.startsWith('#z=')) return false;
+  const encoded = hash.slice(3).trim();
+  if (!encoded) return false;
   try {
-    jsonInput.value = JSON.stringify(JSON.parse(inlineJsonParam), null, 2);
-  } catch {
-    jsonInput.value = inlineJsonParam;
+    const text = await decompressFromBase64Url(encoded);
+    try {
+      jsonInput.value = JSON.stringify(JSON.parse(text), null, 2);
+    } catch {
+      jsonInput.value = text;
+    }
+    hideBanner();
+    runValidation();
+    return true;
+  } catch (err) {
+    showBanner(`Could not decode compressed #z= URL hash: ${err instanceof Error ? err.message : String(err)}`);
+    return false;
   }
-  runValidation();
-} else if (remoteUrlParam !== null && remoteUrlParam.trim() !== '') {
-  void fetchAndValidateUrl(remoteUrlParam);
-} else {
-  const activePreset = requestedPreset && PRESETS[requestedPreset] ? requestedPreset : 'getty';
-  presetSelect.value = activePreset;
-  jsonInput.value = PRESETS[activePreset] ?? '{}';
-  runValidation();
 }
+
+window.addEventListener('hashchange', () => {
+  void loadFromCompressedHash();
+});
+
+// Initialize from #z=, ?json=, ?url= / ?uri=, or ?preset= (default: Getty preset)
+async function initWorkbench(): Promise<void> {
+  if (await loadFromCompressedHash()) return;
+
+  const initialParams = new URLSearchParams(window.location.search);
+  const inlineJsonParam = initialParams.get('json');
+  const remoteUrlParam = initialParams.get('url') ?? initialParams.get('uri');
+  const requestedPreset = initialParams.get('preset');
+
+  if (inlineJsonParam !== null && inlineJsonParam.trim() !== '') {
+    try {
+      jsonInput.value = JSON.stringify(JSON.parse(inlineJsonParam), null, 2);
+    } catch {
+      jsonInput.value = inlineJsonParam;
+    }
+    runValidation();
+  } else if (remoteUrlParam !== null && remoteUrlParam.trim() !== '') {
+    await fetchAndValidateUrl(remoteUrlParam);
+  } else {
+    const activePreset = requestedPreset && PRESETS[requestedPreset] ? requestedPreset : 'getty';
+    presetSelect.value = activePreset;
+    jsonInput.value = PRESETS[activePreset] ?? '{}';
+    runValidation();
+  }
+}
+
+void initWorkbench();
